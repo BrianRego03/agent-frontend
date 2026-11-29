@@ -3,6 +3,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
 import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/LoginPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 
 function ComingSoon({ title }: { title: string }) {
@@ -31,8 +32,7 @@ function App() {
             <Route path="/" element={<LandingPage />} />
 
             <Route path="/login" element={<LoginPage />} />
-            
-            <Route path="/dashboard" element={<h1>Dashboard</h1>} />
+
 
             <Route
               path="/register"
@@ -43,6 +43,10 @@ function App() {
                 path="*"
                 element={<ComingSoon title="Page not found" />}
             />
+
+            <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<h1>Dashboard</h1>} />
+            </Route>
         </Routes>
     );
 }
