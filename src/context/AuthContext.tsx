@@ -2,7 +2,9 @@ import {
     createContext,
     useContext,
     useState,
-    type ReactNode
+    type ReactNode,
+    useEffect,
+    useRef
 } from "react";
 
 import { apiRequest } from "../services/api";
@@ -16,6 +18,7 @@ interface AuthContextType {
     user: UserDto | null;
     accessToken: string | null;
     isAuthenticated: boolean;
+    isLoading: boolean;
     login: (email: string, password: string) => Promise<void>;
 }
 
@@ -25,6 +28,63 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const [user, setUser] = useState<UserDto | null>(null);
     const [accessToken, setAccessToken] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+
+    const initialized = useRef(false);
+
+
+    // Restore the session when the application starts.
+    useEffect(() => {
+
+        if (initialized.current) {
+            return;
+        }
+
+        initialized.current = true;
+
+        async function restoreSession() {
+
+            try {
+
+                // Step 1: Ask backend for a new access token.
+                const response = await apiRequest<LoginResponse>(
+                    "/auth/refresh",
+                    {
+                        method: "POST"
+                    }
+                );
+
+                // Step 2: Retrieve the logged-in user.
+                const loggedInUser = await apiRequest<UserDto>(
+                    "/auth/me",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${response.token}`
+                        }
+                    }
+                );
+
+                // Step 3: Restore authentication state.
+                setAccessToken(response.token);
+                setUser(loggedInUser);
+
+            } catch (error) {
+
+                // No valid refresh cookie means the user is logged out.
+                setAccessToken(null);
+                setUser(null);
+
+            } finally {
+
+                setIsLoading(false);
+
+            }
+        }
+
+        restoreSession();
+
+    }, []);
 
     async function login(email: string, password: string) {
 
@@ -59,6 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 user,
                 accessToken,
                 isAuthenticated: accessToken !== null,
+                isLoading,
                 login
             }}
         >
