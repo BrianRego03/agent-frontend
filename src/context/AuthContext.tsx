@@ -20,6 +20,7 @@ interface AuthContextType {
     isAuthenticated: boolean;
     isLoading: boolean;
     login: (email: string, password: string) => Promise<void>;
+    logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -113,6 +114,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(loggedInUser);
     }
 
+    async function logout() {
+
+        try {
+
+            // Ask the backend to clear the refresh token cookie.
+            await apiRequest<void>("/auth/logout", {
+                method: "POST"
+            });
+
+        } finally {
+
+            // Clear authentication state in React.
+            setAccessToken(null);
+            setUser(null);
+
+        }
+    }
+
     return (
         <AuthContext.Provider
             value={{
@@ -120,7 +139,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 accessToken,
                 isAuthenticated: accessToken !== null,
                 isLoading,
-                login
+                login,
+                logout
             }}
         >
             {children}
