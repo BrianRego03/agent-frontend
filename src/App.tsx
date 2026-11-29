@@ -5,6 +5,7 @@ import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/LoginPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
+import DashboardPage from "./pages/DashboardPage";
 
 function ComingSoon({ title }: { title: string }) {
     return (
@@ -39,14 +40,14 @@ function App() {
               element={<RegisterPage />}
             />
 
+            <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+            </Route>
+
             <Route
                 path="*"
                 element={<ComingSoon title="Page not found" />}
             />
-
-            <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<h1>Dashboard</h1>} />
-            </Route>
         </Routes>
     );
 }
