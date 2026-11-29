@@ -1,0 +1,49 @@
+
+import { Routes, Route, Link } from "react-router-dom";
+import LandingPage from "./pages/LandingPage";
+import "./App.css";
+
+function ComingSoon({ title }: { title: string }) {
+    return (
+        <div style={{
+            minHeight: "100vh",
+            background: "#101114",
+            color: "#e8e9ec",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center"
+        }}>
+            <h1>{title}</h1>
+            <p>This page is coming soon.</p>
+            <Link to="/" style={{ color: "#d6a36a" }}>
+                Back to home
+            </Link>
+        </div>
+    );
+}
+
+function App() {
+    return (
+        <Routes>
+            <Route path="/" element={<LandingPage />} />
+
+            <Route
+                path="/login"
+                element={<ComingSoon title="Login" />}
+            />
+
+            <Route
+                path="/register"
+                element={<ComingSoon title="Register" />}
+            />
+
+            <Route
+                path="*"
+                element={<ComingSoon title="Page not found" />}
+            />
+        </Routes>
+    );
+}
+
+export default App;
