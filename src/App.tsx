@@ -1,6 +1,7 @@
 
 import { Routes, Route, Link } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
+import RegisterPage from "./pages/RegisterPage";
 import "./App.css";
 
 function ComingSoon({ title }: { title: string }) {
@@ -34,8 +35,8 @@ function App() {
             />
 
             <Route
-                path="/register"
-                element={<ComingSoon title="Register" />}
+              path="/register"
+              element={<RegisterPage />}
             />
 
             <Route
