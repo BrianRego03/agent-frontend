@@ -44,12 +44,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const loggedInUser = await apiRequest<UserDto>("/auth/me", {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${response.accessToken}`
+                "Authorization": `Bearer ${response.token}`
             }
         });
 
         // Step 3: Store authentication information in React state.
-        setAccessToken(response.accessToken);
+        setAccessToken(response.token);
         setUser(loggedInUser);
     }
 
