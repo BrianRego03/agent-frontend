@@ -131,6 +131,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         }
     }
+    console.log("Auth state:", {
+    isAuthenticated: accessToken !== null,
+    accessToken: accessToken,
+    user: user
+});
 
     return (
         <AuthContext.Provider
