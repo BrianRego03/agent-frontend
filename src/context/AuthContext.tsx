@@ -1,0 +1,79 @@
+import {
+    createContext,
+    useContext,
+    useState,
+    type ReactNode
+} from "react";
+
+import { apiRequest } from "../services/api";
+import type {
+    UserDto,
+    LoginRequest,
+    LoginResponse
+} from "../services/types";
+
+interface AuthContextType {
+    user: UserDto | null;
+    accessToken: string | null;
+    isAuthenticated: boolean;
+    login: (email: string, password: string) => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+
+    const [user, setUser] = useState<UserDto | null>(null);
+    const [accessToken, setAccessToken] = useState<string | null>(null);
+
+    async function login(email: string, password: string) {
+
+        const request: LoginRequest = {
+            email: email,
+            password: password
+        };
+
+        // Step 1: Send credentials to the backend.
+        // Backend returns an access token and sets the refresh cookie.
+        const response = await apiRequest<LoginResponse>("/auth/login", {
+            method: "POST",
+            body: JSON.stringify(request)
+        });
+
+        // Step 2: Use the access token to retrieve the logged-in user.
+        const loggedInUser = await apiRequest<UserDto>("/auth/me", {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${response.accessToken}`
+            }
+        });
+
+        // Step 3: Store authentication information in React state.
+        setAccessToken(response.accessToken);
+        setUser(loggedInUser);
+    }
+
+    return (
+        <AuthContext.Provider
+            value={{
+                user,
+                accessToken,
+                isAuthenticated: accessToken !== null,
+                login
+            }}
+        >
+            {children}
+        </AuthContext.Provider>
+    );
+}
+
+export function useAuth() {
+
+    const context = useContext(AuthContext);
+
+    if (context === null) {
+        throw new Error("useAuth must be used inside AuthProvider");
+    }
+
+    return context;
+}
