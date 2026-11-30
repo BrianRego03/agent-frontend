@@ -19,3 +19,26 @@ export interface LoginRequest {
 export interface LoginResponse {
     token: string;
 }
+
+export interface VehicleDto {
+    vehicleId: number;
+    registrationNumber: string;
+    make: string;
+    model: string;
+    colour: string;
+}
+
+export interface ParkingReportDto {
+    reportId: number;
+    vehicle: VehicleDto;
+    latitude: number;
+    longitude: number;
+    address: string;
+    violationType: string;
+    description: string;
+    reportedAt: string;
+    submittedAt: string;
+    status: string;
+    verificationStatus: string;
+    clearanceStatus: string;
+}
