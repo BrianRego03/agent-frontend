@@ -1,6 +1,12 @@
 
 const API_BASE_URL = "http://localhost:8080";
 
+let accessToken: string | null = null;
+
+export function setAccessToken(token: string | null) {
+    accessToken = token;
+}
+
 export async function apiRequest<T>(
     endpoint: string,
     options: RequestInit = {}
@@ -11,6 +17,9 @@ export async function apiRequest<T>(
         credentials: options.credentials ?? "include",
         headers: {
             "Content-Type": "application/json",
+            ...(accessToken ? {
+                Authorization: `Bearer ${accessToken}`
+            } : {}),
             ...options.headers
         }
     });
