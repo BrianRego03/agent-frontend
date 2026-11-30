@@ -47,6 +47,9 @@ function DashboardPage() {
                         <strong>User ID:</strong> {user?.user_id}
                     </p>
                 </div>
+                <button onClick={() => navigate("/parking-reports/new")}>
+                    Create Parking Report
+                </button>
 
             </main>
 
