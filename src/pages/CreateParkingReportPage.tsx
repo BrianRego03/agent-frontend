@@ -171,241 +171,349 @@ function CreateParkingReportPage() {
 
     return (
         <div className="create-report-page">
+            <header className="dashboard-header">
+                <h2>Parking Reports</h2>
 
-            <h1>Create Parking Report</h1>
+                <button type="button" onClick={() => navigate("/dashboard")}>
+                    ← Back to Dashboard
+                </button>
+            </header>
 
-            <form onSubmit={handleSubmit}>
-
-                {/* Vehicle registration */}
-
-                <div>
-                    <label>Vehicle Registration Number</label>
-
-                    <input
-                        type="text"
-                        value={registrationNumber}
-                        onChange={(e) => {
-                            setRegistrationNumber(e.target.value);
-                            setVehicleId(null);
-                            setVehicle(null);
-                            setLookupStatus("idle");
-                        }}
-                        onBlur={handleVehicleLookup}
-                        placeholder="Enter registration number"
-                        required
-                    />
+            <main className="create-report-container">
+                <div className="create-report-heading">
+                    <span>NEW VIOLATION REPORT</span>
+                    <h1>Create Parking Report</h1>
+                    <p>
+                        Look up a vehicle by registration number and record the
+                        parking incident details.
+                    </p>
                 </div>
 
-                {lookupStatus === "loading" && (
-                    <p>Checking vehicle...</p>
-                )}
+                <form className="create-report-form" onSubmit={handleSubmit}>
 
-                {lookupStatus === "error" && (
-                    <p>Unable to check vehicle. Please try again.</p>
-                )}
+                    {/* Vehicle registration */}
 
-                {/* Existing vehicle */}
+                    <section className="report-form-section">
+                        <div className="report-section-title">
+                            <span>01 · VEHICLE LOOKUP</span>
+                            <h3>Vehicle Details</h3>
+                        </div>
 
-                {lookupStatus === "found" && vehicle && (
-                    <div className="vehicle-lookup-result">
+                        <div className="form-group">
+                            <label htmlFor="registrationNumber">
+                                Vehicle Registration Number
+                            </label>
 
-                        <h3>Vehicle Found</h3>
+                            <div className="vehicle-lookup-row">
+                                <input
+                                    id="registrationNumber"
+                                    type="text"
+                                    value={registrationNumber}
+                                    onChange={(e) => {
+                                        setRegistrationNumber(e.target.value);
+                                        setVehicleId(null);
+                                        setVehicle(null);
+                                        setLookupStatus("idle");
+                                    }}
+                                    onBlur={handleVehicleLookup}
+                                    placeholder="e.g. ABC-1234"
+                                    required
+                                />
 
-                        <p>Registration: {vehicle.registrationNumber}</p>
-                        <p>Make: {vehicle.make}</p>
-                        <p>Model: {vehicle.model}</p>
-                        <p>Colour: {vehicle.colour}</p>
-                        <p>Offence Count: {vehicle.offenceCount}</p>
+                                <button
+                                    type="button"
+                                    className="lookup-button"
+                                    onClick={handleVehicleLookup}
+                                    disabled={!registrationNumber.trim() || lookupStatus === "loading"}
+                                >
+                                    {lookupStatus === "loading" ? "Checking..." : "Check Vehicle"}
+                                </button>
+                            </div>
+                        </div>
 
-                        <h4>Currently Open Reports</h4>
-
-                        {vehicle.openReports.length === 0 ? (
-                            <p>No open reports for this vehicle.</p>
-                        ) : (
-                            vehicle.openReports.map((report) => (
-                                <div key={report.reportId}>
-                                    <p>Report ID: {report.reportId}</p>
-                                    <p>Violation: {report.violationType}</p>
-                                    <p>Description: {report.description}</p>
-                                    <p>Address: {report.address}</p>
-                                    <p>Reported At: {report.reportedAt}</p>
-                                </div>
-                            ))
+                        {lookupStatus === "loading" && (
+                            <p className="lookup-status">Checking vehicle...</p>
                         )}
 
-                    </div>
-                )}
+                        {lookupStatus === "error" && (
+                            <div className="auth-error">
+                                Unable to check vehicle. Please try again.
+                            </div>
+                        )}
 
-                {/* New vehicle */}
+                        {/* Existing vehicle */}
 
-                {lookupStatus === "not-found" && (
-                    <div className="new-vehicle-fields">
+                        {lookupStatus === "found" && vehicle && (
+                            <div className="vehicle-lookup-result">
+                                <div className="vehicle-lookup-header">
+                                    <h4>Vehicle Found</h4>
+                                    <span className="offence-badge">
+                                        Offences: {vehicle.offenceCount}
+                                    </span>
+                                </div>
 
-                        <h3>Vehicle Not Found - Enter Vehicle Details</h3>
+                                <div className="vehicle-meta-grid">
+                                    <div className="vehicle-meta-item">
+                                        <span>Registration</span>
+                                        <strong>{vehicle.registrationNumber}</strong>
+                                    </div>
+                                    <div className="vehicle-meta-item">
+                                        <span>Make</span>
+                                        <strong>{vehicle.make}</strong>
+                                    </div>
+                                    <div className="vehicle-meta-item">
+                                        <span>Model</span>
+                                        <strong>{vehicle.model}</strong>
+                                    </div>
+                                    <div className="vehicle-meta-item">
+                                        <span>Colour</span>
+                                        <strong>{vehicle.colour}</strong>
+                                    </div>
+                                </div>
 
-                        <div>
-                            <label>Make</label>
-                            <input
-                                type="text"
-                                value={make}
-                                onChange={(e) => setMake(e.target.value)}
+                                <h5 className="open-reports-heading">
+                                    Currently Open Reports
+                                </h5>
+
+                                {vehicle.openReports.length === 0 ? (
+                                    <p className="open-reports-empty">
+                                        No open reports for this vehicle.
+                                    </p>
+                                ) : (
+                                    <div className="open-reports-list">
+                                        {vehicle.openReports.map((report) => (
+                                            <div
+                                                className="open-report-item"
+                                                key={report.reportId}
+                                            >
+                                                <p>
+                                                    <strong>Report #{report.reportId}</strong>{" "}
+                                                    · {report.violationType.replaceAll("_", " ")}
+                                                </p>
+                                                <p>
+                                                    <strong>Description:</strong>{" "}
+                                                    {report.description || "No description provided"}
+                                                </p>
+                                                <p>
+                                                    <strong>Address:</strong>{" "}
+                                                    {report.address || "No address provided"}
+                                                </p>
+                                                <p>
+                                                    <strong>Reported At:</strong>{" "}
+                                                    {new Date(report.reportedAt).toLocaleString()}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {/* New vehicle */}
+
+                        {lookupStatus === "not-found" && (
+                            <div className="new-vehicle-fields">
+                                <div className="new-vehicle-banner">
+                                    <h4>Vehicle Not Found — Enter Vehicle Details</h4>
+                                </div>
+
+                                <div className="form-grid">
+                                    <div className="form-group">
+                                        <label htmlFor="make">Make</label>
+                                        <input
+                                            id="make"
+                                            type="text"
+                                            placeholder="e.g. Toyota"
+                                            value={make}
+                                            onChange={(e) => setMake(e.target.value)}
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label htmlFor="model">Model</label>
+                                        <input
+                                            id="model"
+                                            type="text"
+                                            placeholder="e.g. Corolla"
+                                            value={model}
+                                            onChange={(e) => setModel(e.target.value)}
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label htmlFor="colour">Colour</label>
+                                        <input
+                                            id="colour"
+                                            type="text"
+                                            placeholder="e.g. Silver"
+                                            value={colour}
+                                            onChange={(e) => setColour(e.target.value)}
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="form-group">
+                                        <label htmlFor="occurredAt">Occurred At</label>
+                                        <input
+                                            id="occurredAt"
+                                            type="datetime-local"
+                                            value={occurredAt}
+                                            onChange={(e) => setOccurredAt(e.target.value)}
+                                            required
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </section>
+
+                    {/* Parking report details */}
+
+                    <section className="report-form-section">
+                        <div className="report-section-title">
+                            <span>02 · INCIDENT DETAILS</span>
+                            <h3>Parking Incident Details</h3>
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="violationType">Violation Type</label>
+
+                            <select
+                                id="violationType"
+                                value={violationType}
+                                onChange={(e) => setViolationType(e.target.value)}
                                 required
+                            >
+                                <option value="">Select violation type</option>
+                                <option value="PARKING_ON_FOOTPATH">Parking on Footpath</option>
+                                <option value="NO_PARKING_ZONE">No Parking Zone</option>
+                                <option value="BLOCKING_ENTRANCE">Blocking Entrance</option>
+                                <option value="BLOCKING_DRIVEWAY">Blocking Driveway</option>
+                                <option value="BLOCKING_ROAD">Blocking Road</option>
+                                <option value="WRONG_SIDE_PARKING">Wrong Side Parking</option>
+                                <option value="DOUBLE_PARKING">Double Parking</option>
+                                <option value="DISABLED_PARKING_VIOLATION">Disabled Parking Violation</option>
+                                <option value="FIRE_LANE_VIOLATION">Fire Lane Violation</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="description">Description</label>
+                            <textarea
+                                id="description"
+                                placeholder="Describe the parking violation..."
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
                             />
                         </div>
 
-                        <div>
-                            <label>Model</label>
+                        <div className="form-group">
+                            <label htmlFor="address">Address</label>
                             <input
+                                id="address"
                                 type="text"
-                                value={model}
-                                onChange={(e) => setModel(e.target.value)}
-                                required
+                                placeholder="Street address or landmark"
+                                value={address}
+                                onChange={(e) => setAddress(e.target.value)}
                             />
                         </div>
 
-                        <div>
-                            <label>Colour</label>
-                            <input
-                                type="text"
-                                value={colour}
-                                onChange={(e) => setColour(e.target.value)}
-                                required
-                            />
+                        <div className="form-grid">
+                            <div className="form-group">
+                                <label htmlFor="latitude">Incident Latitude</label>
+                                <input
+                                    id="latitude"
+                                    type="number"
+                                    step="any"
+                                    placeholder="e.g. 51.5074"
+                                    value={latitude}
+                                    onChange={(e) => setLatitude(e.target.value)}
+                                    required
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="longitude">Incident Longitude</label>
+                                <input
+                                    id="longitude"
+                                    type="number"
+                                    step="any"
+                                    placeholder="e.g. -0.1278"
+                                    value={longitude}
+                                    onChange={(e) => setLongitude(e.target.value)}
+                                    required
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="reporterLatitude">Reporter Latitude</label>
+                                <input
+                                    id="reporterLatitude"
+                                    type="number"
+                                    step="any"
+                                    placeholder="Optional"
+                                    value={reporterLatitude}
+                                    onChange={(e) => setReporterLatitude(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label htmlFor="reporterLongitude">Reporter Longitude</label>
+                                <input
+                                    id="reporterLongitude"
+                                    type="number"
+                                    step="any"
+                                    placeholder="Optional"
+                                    value={reporterLongitude}
+                                    onChange={(e) => setReporterLongitude(e.target.value)}
+                                />
+                            </div>
                         </div>
 
-                        <div>
-                            <label>Occurred At</label>
+                        <div className="form-group">
+                            <label htmlFor="reportedAt">Reported At</label>
                             <input
+                                id="reportedAt"
                                 type="datetime-local"
-                                value={occurredAt}
-                                onChange={(e) => setOccurredAt(e.target.value)}
+                                value={reportedAt}
+                                onChange={(e) => setReportedAt(e.target.value)}
                                 required
                             />
                         </div>
+                    </section>
 
+                    {submitError && (
+                        <div className="auth-error">{submitError}</div>
+                    )}
+
+                    <div className="report-form-actions">
+                        <button
+                            type="submit"
+                            className="report-submit-button"
+                            disabled={
+                                isSubmitting ||
+                                lookupStatus === "idle" ||
+                                lookupStatus === "loading" ||
+                                lookupStatus === "error"
+                            }
+                        >
+                            {isSubmitting ? "Submitting..." : "Submit Parking Report →"}
+                        </button>
+
+                        <button
+                            type="button"
+                            className="report-cancel-button"
+                            onClick={() => navigate("/dashboard")}
+                        >
+                            Cancel
+                        </button>
                     </div>
-                )}
 
-                {/* Parking report details */}
-
-                <h3>Parking Incident Details</h3>
-
-                <div>
-                    <label>Violation Type</label>
-
-                    <select
-                        value={violationType}
-                        onChange={(e) => setViolationType(e.target.value)}
-                        required
-                    >
-                        <option value="">Select violation type</option>
-                        <option value="PARKING_ON_FOOTPATH">Parking on Footpath</option>
-                        <option value="NO_PARKING_ZONE">No Parking Zone</option>
-                        <option value="BLOCKING_ENTRANCE">Blocking Entrance</option>
-                        <option value="BLOCKING_DRIVEWAY">Blocking Driveway</option>
-                        <option value="BLOCKING_ROAD">Blocking Road</option>
-                        <option value="WRONG_SIDE_PARKING">Wrong Side Parking</option>
-                        <option value="DOUBLE_PARKING">Double Parking</option>
-                        <option value="DISABLED_PARKING_VIOLATION">Disabled Parking Violation</option>
-                        <option value="FIRE_LANE_VIOLATION">Fire Lane Violation</option>
-                        <option value="OTHER">Other</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label>Description</label>
-                    <textarea
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                    />
-                </div>
-
-                <div>
-                    <label>Address</label>
-                    <input
-                        type="text"
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                    />
-                </div>
-
-                <div>
-                    <label>Incident Latitude</label>
-                    <input
-                        type="number"
-                        step="any"
-                        value={latitude}
-                        onChange={(e) => setLatitude(e.target.value)}
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label>Incident Longitude</label>
-                    <input
-                        type="number"
-                        step="any"
-                        value={longitude}
-                        onChange={(e) => setLongitude(e.target.value)}
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label>Reporter Latitude</label>
-                    <input
-                        type="number"
-                        step="any"
-                        value={reporterLatitude}
-                        onChange={(e) => setReporterLatitude(e.target.value)}
-                    />
-                </div>
-
-                <div>
-                    <label>Reporter Longitude</label>
-                    <input
-                        type="number"
-                        step="any"
-                        value={reporterLongitude}
-                        onChange={(e) => setReporterLongitude(e.target.value)}
-                    />
-                </div>
-
-                <div>
-                    <label>Reported At</label>
-                    <input
-                        type="datetime-local"
-                        value={reportedAt}
-                        onChange={(e) => setReportedAt(e.target.value)}
-                        required
-                    />
-                </div>
-
-                {submitError && (
-                    <p>{submitError}</p>
-                )}
-
-                <button
-                    type="submit"
-                    disabled={
-                        isSubmitting ||
-                        lookupStatus === "idle" ||
-                        lookupStatus === "loading" ||
-                        lookupStatus === "error"
-                    }
-                >
-                    {isSubmitting ? "Submitting..." : "Submit Parking Report"}
-                </button>
-
-                <button
-                    type="button"
-                    onClick={() => navigate("/dashboard")}
-                >
-                    Cancel
-                </button>
-
-            </form>
-
+                </form>
+            </main>
         </div>
     );
 }
