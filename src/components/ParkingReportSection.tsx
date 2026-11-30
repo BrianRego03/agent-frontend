@@ -26,7 +26,7 @@ function ParkingReportsSection({
     return (
         <section className="dashboard-reports-section">
             <div className="dashboard-section-header">
-                <h2>My Parking Reports</h2>
+                {/* <h2>My Parking Reports</h2> */}
             </div>
 
             {isLoading && <p>Loading your parking reports...</p>}

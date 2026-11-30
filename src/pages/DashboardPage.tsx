@@ -82,11 +82,21 @@ function DashboardPage() {
               <strong>User ID:</strong> {user?.user_id}
             </p>
           </div>
-          <ParkingReportsSection
-            reports={reports}
-            isLoading={isLoading}
-            error={error}
-          />
+          <div className="dashboard-reports-section">
+            <div className="dashboard-section-header">
+              <h2>My Parking Reports</h2>
+
+              <button onClick={() => navigate("/parking-reports/new")}>
+                Create Parking Report
+              </button>
+            </div>
+
+            <ParkingReportsSection
+              reports={reports}
+              isLoading={isLoading}
+              error={error}
+            />
+          </div>
         </main>
       </div>
     );
