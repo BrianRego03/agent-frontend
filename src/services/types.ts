@@ -43,3 +43,13 @@ export interface ParkingReportDto {
     verificationStatus: string;
     clearanceStatus: string;
 }
+
+export interface NearbyParkingReportDto {
+    reportId: number;
+    latitude: number;
+    longitude: number;
+    address: string | null;
+    violationType: string;
+    description: string | null;
+    distanceMeters: number;
+}
