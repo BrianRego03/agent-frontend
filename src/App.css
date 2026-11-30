@@ -1037,7 +1037,12 @@
     flex: 1;
 }
 
-.lookup-button {
+.lookup-button,
+.location-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     height: 47px;
     padding: 0 18px;
     background: #23252c;
@@ -1048,17 +1053,50 @@
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.lookup-button:hover:not(:disabled) {
+.lookup-button:hover:not(:disabled),
+.location-button:hover:not(:disabled) {
     background: #2d3039;
     border-color: #545661;
 }
 
-.lookup-button:disabled {
+.lookup-button:disabled,
+.location-button:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+}
+
+.location-control {
+    margin-bottom: 19px;
+}
+
+.location-button {
+    height: 44px;
+    border-color: rgba(214, 163, 106, 0.4);
+    color: #e4c39f;
+}
+
+.location-button:hover:not(:disabled) {
+    background: #2b2723;
+    border-color: #d6a36a;
+    color: #f0d7b8;
+}
+
+.location-error {
+    margin: 12px 0 0;
+}
+
+.form-group input[readonly] {
+    background: #1b1c22;
+    color: #b5b7bf;
+    cursor: default;
+}
+
+.form-group input[readonly]:focus {
+    border-color: #3c3d45;
+    box-shadow: none;
 }
 
 .lookup-status {
@@ -1257,6 +1295,10 @@
 
     .vehicle-lookup-row {
         flex-direction: column;
+    }
+
+    .location-button {
+        width: 100%;
     }
 
     .report-form-actions {

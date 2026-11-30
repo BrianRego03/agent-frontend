@@ -158,7 +158,7 @@ function CreateParkingReportPage() {
           );
           return;
         }
-        
+
         setSubmitError("");
 
         if (lookupStatus !== "found" && lookupStatus !== "not-found") {
@@ -486,9 +486,10 @@ function CreateParkingReportPage() {
                 />
               </div>
 
-              <div>
+              <div className="location-control">
                 <button
                   type="button"
+                  className="location-button"
                   onClick={handleGetLocation}
                   disabled={isGettingLocation}
                 >
@@ -497,7 +498,9 @@ function CreateParkingReportPage() {
                     : "Use My Current Location"}
                 </button>
 
-                {locationError && <p>{locationError}</p>}
+                {locationError && (
+                  <p className="auth-error location-error">{locationError}</p>
+                )}
               </div>
 
               <div className="form-grid">
