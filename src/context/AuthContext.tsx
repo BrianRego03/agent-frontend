@@ -7,12 +7,13 @@ import {
     useRef
 } from "react";
 
-import { apiRequest } from "../services/api";
 import type {
     UserDto,
     LoginRequest,
     LoginResponse
 } from "../services/types";
+
+import { apiRequest, setAccessToken as setApiAccessToken } from "../services/api";
 
 interface AuthContextType {
     user: UserDto | null;
@@ -68,12 +69,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
                 // Step 3: Restore authentication state.
                 setAccessToken(response.token);
+                setApiAccessToken(response.token);
                 setUser(loggedInUser);
 
             } catch (error) {
 
                 // No valid refresh cookie means the user is logged out.
                 setAccessToken(null);
+                setApiAccessToken(null);
                 setUser(null);
 
             } finally {
@@ -111,6 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         // Step 3: Store authentication information in React state.
         setAccessToken(response.token);
+        setApiAccessToken(response.token);
         setUser(loggedInUser);
     }
 
@@ -127,6 +131,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
             // Clear authentication state in React.
             setAccessToken(null);
+            setApiAccessToken(null);
             setUser(null);
 
         }
