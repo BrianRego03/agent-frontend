@@ -81,6 +81,10 @@ function DashboardPage() {
             <p>
               <strong>User ID:</strong> {user?.user_id}
             </p>
+
+            <p>
+              <strong>Role:</strong> {user?.role}
+            </p>
           </div>
           <div className="dashboard-reports-section">
             <div className="dashboard-section-header">

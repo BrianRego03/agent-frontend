@@ -3,6 +3,7 @@ export interface UserDto {
     user_id: number;
     name: string;
     email: string;
+    role: string;
 }
 
 export interface RegisterUserRequest {
