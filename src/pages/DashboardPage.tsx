@@ -67,6 +67,15 @@ function DashboardPage() {
 
           <p>You're successfully logged in.</p>
 
+          <div>
+            {user?.role === "ADMIN" && (
+              <button onClick={() => navigate("/admin/dashboard")}>
+                Admin Dashboard
+              </button>
+            )}
+
+          </div>
+
           <div className="dashboard-user-card">
             <h3>Account Information</h3>
 
