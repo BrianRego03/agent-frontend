@@ -46,7 +46,6 @@ function CreateParkingReportPage() {
     const [make, setMake] = useState("");
     const [model, setModel] = useState("");
     const [colour, setColour] = useState("");
-    const [occurredAt, setOccurredAt] = useState("");
 
     const [latitude, setLatitude] = useState("");
     const [longitude, setLongitude] = useState("");
@@ -55,7 +54,6 @@ function CreateParkingReportPage() {
     const [address, setAddress] = useState("");
     const [violationType, setViolationType] = useState("");
     const [description, setDescription] = useState("");
-    const [reportedAt, setReportedAt] = useState("");
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState("");
@@ -166,6 +164,8 @@ function CreateParkingReportPage() {
             return;
         }
 
+        const nowIso = new Date().toISOString();
+
         const reportFields: ParkingReportFields = {
             latitude: Number(latitude),
             longitude: Number(longitude),
@@ -174,7 +174,7 @@ function CreateParkingReportPage() {
             address: address,
             violationType: violationType,
             description: description,
-            reportedAt: new Date(reportedAt).toISOString()
+            reportedAt: nowIso
         };
 
         setIsSubmitting(true);
@@ -201,7 +201,7 @@ function CreateParkingReportPage() {
                         make: make,
                         model: model,
                         colour: colour,
-                        occurredAt: new Date(occurredAt).toISOString()
+                        occurredAt: nowIso
                     },
                     ...reportFields
                 };
@@ -412,17 +412,6 @@ function CreateParkingReportPage() {
                         required
                       />
                     </div>
-
-                    <div className="form-group">
-                      <label htmlFor="occurredAt">Occurred At</label>
-                      <input
-                        id="occurredAt"
-                        type="datetime-local"
-                        value={occurredAt}
-                        onChange={(e) => setOccurredAt(e.target.value)}
-                        required
-                      />
-                    </div>
                   </div>
                 </div>
               )}
@@ -557,17 +546,6 @@ function CreateParkingReportPage() {
                     onChange={(e) => setReporterLongitude(e.target.value)}
                   />
                 </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="reportedAt">Reported At</label>
-                <input
-                  id="reportedAt"
-                  type="datetime-local"
-                  value={reportedAt}
-                  onChange={(e) => setReportedAt(e.target.value)}
-                  required
-                />
               </div>
             </section>
 
