@@ -7,6 +7,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 import DashboardPage from "./pages/DashboardPage";
 import CreateParkingReportPage from "./pages/CreateParkingReportPage";
+import NearbyParkingReportsPage from "./pages/NearbyParkingReportsPage";
 
 function ComingSoon({ title }: { title: string }) {
     return (
@@ -44,6 +45,7 @@ function App() {
             <Route element={<ProtectedRoute />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/parking-reports/new" element={<CreateParkingReportPage />} />
+              <Route path="/parking-reports/nearby" element={<NearbyParkingReportsPage />} />
             </Route>
 
             <Route
