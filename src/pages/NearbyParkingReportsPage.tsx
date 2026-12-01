@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { apiRequest } from "../services/api";
+import { getCurrentLocation } from "../services/location";
 import type { NearbyParkingReportDto } from "../services/types";
 
 function NearbyParkingReportsPage() {
@@ -11,6 +12,9 @@ function NearbyParkingReportsPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [hasSearched, setHasSearched] = useState(false);
     const [error, setError] = useState("");
+
+    const [isGettingLocation, setIsGettingLocation] = useState(false);
+    const [locationError, setLocationError] = useState("");
 
     async function handleSearch(event: FormEvent<HTMLFormElement>) {
 
@@ -63,6 +67,36 @@ function NearbyParkingReportsPage() {
 
         }
     }
+
+
+    async function handleGetLocation() {
+
+        setIsGettingLocation(true);
+        setLocationError("");
+
+        try {
+
+            const coordinates = await getCurrentLocation();
+
+            setLatitude(String(coordinates.latitude));
+            setLongitude(String(coordinates.longitude));
+
+        } catch (error) {
+
+            if (error instanceof Error) {
+                setLocationError(error.message);
+            } else {
+                setLocationError("Unable to retrieve your location.");
+            }
+
+        } finally {
+
+            setIsGettingLocation(false);
+
+        }
+    }
+
+    
 
     function formatViolationType(value: string) {
         return value
@@ -118,6 +152,17 @@ function NearbyParkingReportsPage() {
                         required
                     />
                 </div>
+                <button
+                    type="button"
+                    onClick={handleGetLocation}
+                    disabled={isGettingLocation}
+                >
+                    {isGettingLocation ? "Getting Location..." : "Use My Current Location"}
+                </button>
+
+                {locationError && (
+                    <p className="nearby-reports-error">{locationError}</p>
+                )}
 
                 <p>Search radius: 5 km · Maximum results: 20</p>
 
