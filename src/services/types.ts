@@ -31,6 +31,7 @@ export interface VehicleDto {
 
 export interface ParkingReportDto {
     reportId: number;
+    reporterId: number;
     vehicle: VehicleDto;
     latitude: number;
     longitude: number;
