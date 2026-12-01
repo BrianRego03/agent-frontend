@@ -217,6 +217,19 @@ function ParkingReportDetailsPage() {
                         </div> */}
 
                     </div>
+
+                    {Number.isFinite(report.latitude) && Number.isFinite(report.longitude) && (
+                        <div className="report-detail-map">
+                            <span>Map Location</span>
+                            <iframe
+                                title={`Incident location map for report #${report.reportId}`}
+                                src={`https://maps.google.com/maps?q=${encodeURIComponent(`${report.latitude},${report.longitude}`)}&z=16&output=embed`}
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                allowFullScreen
+                            />
+                        </div>
+                    )}
                 </section>
 
                 <section className="report-details-section">
