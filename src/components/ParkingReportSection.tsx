@@ -1,4 +1,5 @@
 import type { ParkingReportDto } from "../services/types";
+import { useNavigate } from "react-router-dom";
 
 interface ParkingReportsSectionProps {
     reports: ParkingReportDto[];
@@ -11,6 +12,8 @@ function ParkingReportsSection({
     isLoading,
     error
 }: ParkingReportsSectionProps) {
+
+    const navigate = useNavigate();
 
     function formatViolationType(value: string) {
         return value
@@ -112,6 +115,13 @@ function ParkingReportsSection({
                                     {formatDate(report.submittedAt)}
                                 </p>
                             </div>
+
+                            <button
+                                type="button"
+                                onClick={() => navigate(`/parking-reports/${report.reportId}`)}
+                            >
+                                View Details →
+                            </button>
                         </div>
                     ))}
                 </div>

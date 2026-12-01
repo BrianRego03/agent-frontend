@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { apiRequest } from "../services/api";
 import { getCurrentLocation } from "../services/location";
 import type { NearbyParkingReportDto } from "../services/types";
+import { useNavigate } from "react-router-dom";
 
 function NearbyParkingReportsPage() {
 
@@ -15,6 +16,8 @@ function NearbyParkingReportsPage() {
 
     const [isGettingLocation, setIsGettingLocation] = useState(false);
     const [locationError, setLocationError] = useState("");
+
+    const navigate = useNavigate();
 
     async function handleSearch(event: FormEvent<HTMLFormElement>) {
 
@@ -217,6 +220,13 @@ function NearbyParkingReportsPage() {
                                         <strong>Location:</strong>{" "}
                                         {report.latitude}, {report.longitude}
                                     </p>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => navigate(`/parking-reports/${report.reportId}`)}
+                                    >
+                                        View Details →
+                                    </button>
 
                                 </article>
                             ))}
