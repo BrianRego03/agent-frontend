@@ -53,3 +53,8 @@ export interface NearbyParkingReportDto {
     description: string | null;
     distanceMeters: number;
 }
+
+export interface Coordinates {
+    latitude: number;
+    longitude: number;
+}
