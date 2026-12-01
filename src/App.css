@@ -1306,3 +1306,149 @@
         align-items: stretch;
     }
 }
+
+.nearby-reports-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+.nearby-reports-header h1 {
+    color: #f0f0f0;
+    font-family: 'Manrope', sans-serif;
+}
+
+.nearby-reports-header p {
+    color: #92949c;
+}
+
+.nearby-reports-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 18px;
+    padding: 24px;
+    margin: 30px 0;
+    background: #181a1f;
+    border: 1px solid #292b30;
+    border-radius: 12px;
+}
+
+.nearby-reports-search > div {
+    flex: 1;
+    min-width: 180px;
+}
+
+.nearby-reports-search label {
+    display: block;
+    margin-bottom: 8px;
+    color: #b5b7bf;
+    font-size: 13px;
+}
+
+.nearby-reports-search input {
+    width: 100%;
+    padding: 12px;
+    color: #f0f0f0;
+    background: #101114;
+    border: 1px solid #393b42;
+    border-radius: 6px;
+}
+
+.nearby-reports-search > p {
+    flex-basis: 100%;
+    margin: 0;
+    color: #92949c;
+    font-size: 12px;
+}
+
+.nearby-reports-search button,
+.dashboard-section-header > div button {
+    padding: 12px 18px;
+    background: #d6a36a;
+    color: #171717;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nearby-reports-search button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.nearby-reports-results h2 {
+    color: #f0f0f0;
+    margin-bottom: 20px;
+}
+
+.nearby-reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.nearby-report-card {
+    padding: 22px;
+    background: #181a1f;
+    border: 1px solid #292b30;
+    border-radius: 12px;
+}
+
+.nearby-report-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.nearby-report-card-header h3 {
+    color: #f0f0f0;
+    font-size: 15px;
+    margin: 0;
+}
+
+.nearby-report-card-header span {
+    color: #e4b783;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nearby-report-card h4 {
+    color: #d6a36a;
+    font-size: 13px;
+}
+
+.nearby-report-card p {
+    color: #b5b7bf;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.nearby-report-card strong {
+    color: #f0f0f0;
+}
+
+.nearby-reports-error {
+    color: #e16b6b;
+}
+
+.dashboard-section-header > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .nearby-reports-page {
+        padding: 25px 15px;
+    }
+
+    .nearby-reports-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
