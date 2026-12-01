@@ -98,10 +98,15 @@ function DashboardPage() {
           <div className="dashboard-reports-section">
             <div className="dashboard-section-header">
               <h2>My Parking Reports</h2>
+<div>
+              <button onClick={() => navigate("/parking-reports/nearby")}>
+                Nearby Parking Reports
+              </button>
 
               <button onClick={() => navigate("/parking-reports/new")}>
                 Create Parking Report
               </button>
+</div>
             </div>
 
             <ParkingReportsSection
