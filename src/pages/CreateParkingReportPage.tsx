@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
+import { getCurrentLocation } from "../services/location";
 
 interface OpenParkingReportDto {
     reportId: number;
@@ -62,53 +63,35 @@ function CreateParkingReportPage() {
     const [isGettingLocation, setIsGettingLocation] = useState(false);
 
 
-    function handleGetLocation() {
-      if (!navigator.geolocation) {
-        setLocationError("Geolocation is not supported by your browser.");
-        return;
-      }
+    async function handleGetLocation() {
 
       setIsGettingLocation(true);
       setLocationError("");
 
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const latitude = position.coords.latitude;
-          const longitude = position.coords.longitude;
+      try {
 
-          // Reporter coordinates
-          setReporterLatitude(String(latitude));
-          setReporterLongitude(String(longitude));
+        const coordinates = await getCurrentLocation();
 
-          // Incident coordinates
-          setLatitude(String(latitude));
-          setLongitude(String(longitude));
+        setReporterLatitude(String(coordinates.latitude));
+        setReporterLongitude(String(coordinates.longitude));
 
-          setIsGettingLocation(false);
-        },
+        setLatitude(String(coordinates.latitude));
+        setLongitude(String(coordinates.longitude));
 
-        (error) => {
-          if (error.code === 1) {
-            setLocationError("Location permission was denied.");
-          } else if (error.code === 2) {
-            setLocationError("Unable to determine your location.");
-          } else if (error.code === 3) {
-            setLocationError("Location request timed out.");
-          } else {
-            setLocationError("Unable to retrieve your location.");
-          }
+      } catch (error) {
 
-          setIsGettingLocation(false);
-        },
+        if (error instanceof Error) {
+          setLocationError(error.message);
+        } else {
+          setLocationError("Unable to retrieve your location.");
+        }
 
-        {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 0,
-        },
-      );
+      } finally {
+
+        setIsGettingLocation(false);
+
+      }
     }
-
     async function handleVehicleLookup() {
 
         const registration = registrationNumber.trim();
