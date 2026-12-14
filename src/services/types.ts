@@ -46,6 +46,8 @@ export interface ParkingReportDto {
     vehicle: VehicleDto;
     latitude: number;
     longitude: number;
+    reporterLatitude: number | null;
+    reporterLongitude: number | null;
     address: string;
     violationType: string;
     description: string;
@@ -54,16 +56,19 @@ export interface ParkingReportDto {
     status: string;
     verificationStatus: string;
     clearanceStatus: string;
+    voting: VotingSummaryDto;
 }
 
 export interface NearbyParkingReportDto {
     reportId: number;
+    vehicle: VehicleDto;
     latitude: number;
     longitude: number;
     address: string | null;
     violationType: string;
     description: string | null;
     distanceMeters: number;
+    voting: VotingSummaryDto;
 }
 
 export interface Coordinates {
