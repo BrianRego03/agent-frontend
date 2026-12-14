@@ -99,7 +99,7 @@ function NearbyParkingReportsPage() {
         }
     }
 
-    
+
 
     function formatViolationType(value: string) {
         return value
@@ -220,6 +220,46 @@ function NearbyParkingReportsPage() {
                                         <strong>Location:</strong>{" "}
                                         {report.latitude}, {report.longitude}
                                     </p>
+
+                                    <div className="nearby-report-voting">
+
+                                        <div className="nearby-report-voting-header">
+                                            <strong>Community Voting</strong>
+
+                                            <span className={report.voting.votingOpen ? "voting-open" : "voting-closed"}>
+                                                {report.voting.votingOpen ? "OPEN" : "CLOSED"}
+                                            </span>
+                                        </div>
+
+                                        <div className="nearby-report-voting-counts">
+
+                                            <div className="nearby-vote-legit">
+                                                <span>LEGIT</span>
+                                                <strong>{report.voting.legitVotes}</strong>
+                                            </div>
+
+                                            <div className="nearby-vote-bogus">
+                                                <span>BOGUS</span>
+                                                <strong>{report.voting.bogusVotes}</strong>
+                                            </div>
+
+                                        </div>
+
+                                        {report.voting.myVote ? (
+                                            <div className={`nearby-report-my-vote ${report.voting.myVote === "LEGIT"
+                                                ? "my-vote-legit"
+                                                : "my-vote-bogus"
+                                                }`}>
+                                                <span>Your vote</span>
+                                                <strong>{report.voting.myVote}</strong>
+                                            </div>
+                                        ) : (
+                                            <p className="nearby-report-no-vote">
+                                                You haven't voted on this report.
+                                            </p>
+                                        )}
+
+                                    </div>
 
                                     <button
                                         type="button"
