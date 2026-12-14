@@ -29,8 +29,14 @@ function DashboardPage() {
                 setReports(result);
 
             } catch (error) {
+              console.error("Parking reports API error:", error);
 
-                setError("Unable to load your parking reports.");
+              if (error && typeof error === "object" && "status" in error) {
+                console.error("HTTP Status:", error.status);
+                console.error("Response Data:", "data" in error ? error.data : null);
+              }
+
+              setError("Unable to load your parking reports.");
 
             } finally {
 
