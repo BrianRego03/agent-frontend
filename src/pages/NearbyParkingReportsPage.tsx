@@ -263,9 +263,10 @@ function NearbyParkingReportsPage() {
 
                                     <button
                                         type="button"
+                                        className="nearby-report-details-button"
                                         onClick={() => navigate(`/parking-reports/${report.reportId}`)}
                                     >
-                                        View Details →
+                                        View Details <span>→</span>
                                     </button>
 
                                 </article>
