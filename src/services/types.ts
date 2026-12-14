@@ -27,6 +27,8 @@ export interface VehicleDto {
     make: string;
     model: string;
     colour: string;
+    firstSeenAt: string;
+    offenceCount: number;
 }
 
 export interface ParkingReportDto {
