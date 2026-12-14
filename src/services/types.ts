@@ -31,6 +31,8 @@ export interface VehicleDto {
     offenceCount: number;
 }
 
+export type VoteType = "LEGIT" | "BOGUS";
+
 export interface ParkingReportDto {
     reportId: number;
     reporterId: number;
