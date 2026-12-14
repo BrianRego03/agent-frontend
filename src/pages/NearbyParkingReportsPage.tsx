@@ -121,8 +121,18 @@ function NearbyParkingReportsPage() {
         <div className="nearby-reports-page">
 
             <header className="nearby-reports-header">
-                <h1>Nearby Parking Reports</h1>
-                <p>Find reported parking violations around a location.</p>
+                <div>
+                    <h1>Nearby Parking Reports</h1>
+                    <p>Find reported parking violations around a location.</p>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={() => navigate("/dashboard")}
+                    className="nearby-back-button"
+                >
+                    ← Back to Dashboard
+                </button>
             </header>
 
             <form
