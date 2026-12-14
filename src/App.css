@@ -1883,3 +1883,15 @@
 .nearby-report-details-button:hover span {
     transform: translateX(4px);
 }
+
+.nearby-vote-legit.my-vote-selected {
+    border: 2px solid #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.15);
+}
+
+.nearby-vote-bogus.my-vote-selected {
+    border: 2px solid #f87171;
+    background: rgba(248, 113, 113, 0.12);
+    box-shadow: 0 0 10px rgba(248, 113, 113, 0.15);
+}

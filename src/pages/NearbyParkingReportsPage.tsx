@@ -233,31 +233,21 @@ function NearbyParkingReportsPage() {
 
                                         <div className="nearby-report-voting-counts">
 
-                                            <div className="nearby-vote-legit">
+                                            <div className={`nearby-vote-legit ${report.voting.myVote === "LEGIT" ? "my-vote-selected" : ""
+                                                }`}>
                                                 <span>LEGIT</span>
                                                 <strong>{report.voting.legitVotes}</strong>
                                             </div>
 
-                                            <div className="nearby-vote-bogus">
+                                            <div className={`nearby-vote-bogus ${report.voting.myVote === "BOGUS" ? "my-vote-selected" : ""
+                                                }`}>
                                                 <span>BOGUS</span>
                                                 <strong>{report.voting.bogusVotes}</strong>
                                             </div>
 
                                         </div>
 
-                                        {report.voting.myVote ? (
-                                            <div className={`nearby-report-my-vote ${report.voting.myVote === "LEGIT"
-                                                ? "my-vote-legit"
-                                                : "my-vote-bogus"
-                                                }`}>
-                                                <span>Your vote</span>
-                                                <strong>{report.voting.myVote}</strong>
-                                            </div>
-                                        ) : (
-                                            <p className="nearby-report-no-vote">
-                                                You haven't voted on this report.
-                                            </p>
-                                        )}
+  
 
                                     </div>
 
