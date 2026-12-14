@@ -1731,3 +1731,155 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* COMMUNITY VOTING */
+
+.nearby-report-voting {
+    margin-top: 20px;
+    padding: 15px;
+    background: #111216;
+    border: 1px solid #292b30;
+    border-radius: 8px;
+}
+
+.nearby-report-voting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.nearby-report-voting-header > strong {
+    color: #f0f0f0;
+    font-size: 13px;
+}
+
+.nearby-report-voting-header > span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.voting-open {
+    color: #72c99a;
+}
+
+.voting-closed {
+    color: #e16b6b;
+}
+
+.nearby-report-voting-counts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.nearby-report-voting-counts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.nearby-vote-legit {
+    background: rgba(75, 170, 115, 0.10);
+}
+
+.nearby-vote-bogus {
+    background: rgba(225, 107, 107, 0.10);
+}
+
+.nearby-vote-legit span {
+    color: #72c99a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nearby-vote-bogus span {
+    color: #e16b6b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nearby-report-voting-counts strong {
+    color: #f0f0f0;
+    font-size: 16px;
+}
+
+.nearby-report-my-vote {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.nearby-report-my-vote span {
+    color: #b5b7bf;
+}
+
+.nearby-report-my-vote strong {
+    font-size: 12px;
+}
+
+.my-vote-legit {
+    background: rgba(75, 170, 115, 0.13);
+    border: 1px solid rgba(75, 170, 115, 0.35);
+}
+
+.my-vote-legit strong {
+    color: #72c99a;
+}
+
+.my-vote-bogus {
+    background: rgba(225, 107, 107, 0.13);
+    border: 1px solid rgba(225, 107, 107, 0.35);
+}
+
+.my-vote-bogus strong {
+    color: #e16b6b;
+}
+
+.nearby-report-no-vote {
+    margin: 12px 0 0;
+    font-size: 11px !important;
+    color: #92949c !important;
+}
+
+
+/* VIEW DETAILS BUTTON */
+
+.nearby-report-details-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px 15px;
+    background: transparent;
+    color: #e4b783;
+    border: 1px solid #8c6945;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nearby-report-details-button:hover {
+    background: rgba(214, 163, 106, 0.12);
+    border-color: #d6a36a;
+}
+
+.nearby-report-details-button span {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+}
+
+.nearby-report-details-button:hover span {
+    transform: translateX(4px);
+}
