@@ -1,3 +1,4 @@
+
 import type { ParkingReportDto } from "../services/types";
 import { useNavigate } from "react-router-dom";
 
@@ -17,20 +18,13 @@ function ParkingReportsSection({
 
     function formatViolationType(value: string) {
         return value
-            .split("_")
-            .map(word => word.charAt(0) + word.slice(1).toLowerCase())
-            .join(" ");
-    }
-
-    function formatDate(date: string) {
-        return new Date(date).toLocaleString();
+            .replaceAll("_", " ")
+            .toLowerCase()
+            .replace(/\b\w/g, char => char.toUpperCase());
     }
 
     return (
         <section className="dashboard-reports-section">
-            <div className="dashboard-section-header">
-                {/* <h2>My Parking Reports</h2> */}
-            </div>
 
             {isLoading && <p>Loading your parking reports...</p>}
 
@@ -42,78 +36,89 @@ function ParkingReportsSection({
 
             {!isLoading && !error && reports.length > 0 && (
                 <div className="parking-reports-grid">
-                    {reports.map((report) => (
-                        <div className="parking-report-card" key={report.reportId}>
+
+                    {reports.map(report => (
+                        <article
+                            className="parking-report-card"
+                            key={report.reportId}
+                        >
+
                             <div className="parking-report-card-header">
                                 <h3>Report #{report.reportId}</h3>
 
                                 <span className="report-status">
-                                    {report.status.replaceAll("_", " ")}
+                                    {formatViolationType(report.status)}
                                 </span>
                             </div>
 
-                            <div className="parking-report-vehicle">
-                                <h4>Vehicle</h4>
-
-                                <p>
-                                    <strong>Registration:</strong>{" "}
-                                    {report.vehicle.registrationNumber}
-                                </p>
-
-                                <p>
-                                    <strong>Make:</strong> {report.vehicle.make}
-                                </p>
-
-                                <p>
-                                    <strong>Model:</strong> {report.vehicle.model}
-                                </p>
-
-                                <p>
-                                    <strong>Colour:</strong> {report.vehicle.colour}
-                                </p>
+                            <div className="parking-report-registration">
+                                <span>Vehicle Registration</span>
+                                <strong>{report.vehicle.registrationNumber}</strong>
                             </div>
 
-                            <div className="parking-report-details">
-                                <h4>Violation Details</h4>
+                            <h4>
+                                {formatViolationType(report.violationType)}
+                            </h4>
 
-                                <p>
-                                    <strong>Violation:</strong>{" "}
-                                    {formatViolationType(report.violationType)}
-                                </p>
+                            <p>
+                                {report.description || "No description provided."}
+                            </p>
 
-                                <p>
-                                    <strong>Description:</strong>{" "}
-                                    {report.description || "No description provided"}
-                                </p>
-
-                                <p>
-                                    <strong>Location:</strong>{" "}
-                                    {report.address || "No address provided"}
-                                </p>
-                            </div>
+                            <p className="parking-report-address">
+                                <strong>Address:</strong>{" "}
+                                {report.address || "Address unavailable"}
+                            </p>
 
                             <div className="parking-report-statuses">
-                                <p>
-                                    <strong>Verification:</strong>{" "}
-                                    {report.verificationStatus.replaceAll("_", " ")}
-                                </p>
+                                <span>
+                                    Verification:{" "}
+                                    <strong>
+                                        {formatViolationType(report.verificationStatus)}
+                                    </strong>
+                                </span>
 
-                                <p>
-                                    <strong>Clearance:</strong>{" "}
-                                    {report.clearanceStatus.replaceAll("_", " ")}
-                                </p>
+                                <span>
+                                    Clearance:{" "}
+                                    <strong>
+                                        {formatViolationType(report.clearanceStatus)}
+                                    </strong>
+                                </span>
                             </div>
 
-                            <div className="parking-report-dates">
-                                <p>
-                                    <strong>Incident Date:</strong>{" "}
-                                    {formatDate(report.reportedAt)}
-                                </p>
+                            <div className="nearby-report-voting">
 
-                                <p>
-                                    <strong>Submitted:</strong>{" "}
-                                    {formatDate(report.submittedAt)}
-                                </p>
+                                <div className="nearby-report-voting-header">
+                                    <strong>Community Voting</strong>
+
+                                    <span className={
+                                        report.voting.votingOpen
+                                            ? "voting-open"
+                                            : "voting-closed"
+                                    }>
+                                        {report.voting.votingOpen ? "OPEN" : "CLOSED"}
+                                    </span>
+                                </div>
+
+                                <div className="nearby-report-voting-counts">
+
+                                    <div className={`nearby-vote-legit ${report.voting.myVote === "LEGIT"
+                                            ? "my-vote-selected"
+                                            : ""
+                                        }`}>
+                                        <span>LEGIT</span>
+                                        <strong>{report.voting.legitVotes}</strong>
+                                    </div>
+
+                                    <div className={`nearby-vote-bogus ${report.voting.myVote === "BOGUS"
+                                            ? "my-vote-selected"
+                                            : ""
+                                        }`}>
+                                        <span>BOGUS</span>
+                                        <strong>{report.voting.bogusVotes}</strong>
+                                    </div>
+
+                                </div>
+
                             </div>
 
                             <button
@@ -122,10 +127,13 @@ function ParkingReportsSection({
                             >
                                 View Details →
                             </button>
-                        </div>
+
+                        </article>
                     ))}
+
                 </div>
             )}
+
         </section>
     );
 }
