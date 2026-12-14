@@ -33,6 +33,13 @@ export interface VehicleDto {
 
 export type VoteType = "LEGIT" | "BOGUS";
 
+export interface VotingSummaryDto {
+    legitVotes: number;
+    bogusVotes: number;
+    myVote: VoteType | null;
+    votingOpen: boolean;
+}
+
 export interface ParkingReportDto {
     reportId: number;
     reporterId: number;
